@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>krishna | Student web developer</title>
+<meta name="description" content="Student web developer building fast, tidy, mobile-friendly websites for small businesses.">
+<!-- Sets the theme before the page paints, so there is no white flash in dark mode -->
+<script>
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('theme'); } catch (e) {}
+    if (!theme) theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EEF1F6;
+    --surface: #FFFFFF;
+    --ink: #0F172A;
+    --muted: #52607A;
+    --line: #D5DBE7;
+    --accent: #C23A08;
+    --accent-ink: #FFFFFF;
+    --editor-bg: #0F172A;
+    --editor-line: #0F172A;
+    --body: 'Sora', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0B1020;
+    --surface: #141B30;
+    --ink: #E8ECF7;
+    --muted: #9AA6C3;
+    --line: #26304D;
+    --accent: #FF7A45;
+    --accent-ink: #1A0B04;
+    --editor-bg: #060A16;
+    --editor-line: #26304D;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--body);
+    font-size: 16.5px;
+    line-height: 1.65;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+  h1, h2, h3 { line-height: 1.15; margin: 0; letter-spacing: -0.02em; }
+  p { margin: 0; }
+  a { color: var(--accent); }
+
+  /* Buttons */
+  .btn {
+    display: inline-block;
+    padding: 13px 24px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity 0.2s, background 0.2s, color 0.2s;
+  }
+  .btn--accent { background: var(--accent); color: var(--accent-ink); }
+  .btn--accent:hover { opacity: 0.88; }
+  .btn--line { border-color: var(--ink); color: var(--ink); background: transparent; }
+  .btn--line:hover { background: var(--ink); color: var(--bg); }
+
+  /* Header */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; }
+  .brand { font-weight: 700; text-decoration: none; color: var(--ink); letter-spacing: -0.02em; }
+  .nav { display: flex; align-items: center; gap: 22px; }
+  .nav-link { color: var(--ink); text-decoration: none; font-weight: 500; }
+  .nav-link:hover { color: var(--accent); }
+  @media (max-width: 640px) { .nav-link { display: none; } }
+  .theme {
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 7px 14px;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  /* Hero */
+  .hero-grid { display: grid; gap: 48px; padding: 36px 0 80px; align-items: center; }
+  @media (min-width: 940px) { .hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 64px; padding-top: 56px; } }
+  .hero h1 { font-size: clamp(2.3rem, 5.2vw, 3.7rem); margin-bottom: 20px; }
+  .lead { max-width: 46ch; color: var(--muted); font-size: 1.1rem; margin-bottom: 28px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+  .avail { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 0.95rem; }
+  .avail::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #22A559; }
+
+  /* Code editor: the characteristic thing for a developer's portfolio */
+  .editor {
+    margin: 0;
+    background: var(--editor-bg);
+    border: 1px solid var(--editor-line);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 22px 50px -24px rgba(15, 23, 42, 0.55);
+  }
+  .editor-bar { display: flex; align-items: center; gap: 14px; padding: 12px 16px; background: rgba(255, 255, 255, 0.06); }
+  .dots { display: flex; gap: 7px; }
+  .dots i { width: 11px; height: 11px; border-radius: 50%; background: #475569; display: block; }
+  .file { font-family: var(--mono); font-size: 0.85rem; color: #A9B4CC; }
+  .editor pre {
+    margin: 0;
+    padding: 20px 20px 24px 0;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: #E2E8F0;
+    counter-reset: line;
+  }
+  .editor code { display: block; font-family: inherit; }
+  .ln { display: block; padding-left: 52px; position: relative; white-space: pre; counter-increment: line; }
+  .ln::before { content: counter(line); position: absolute; left: 0; width: 34px; text-align: right; color: #5B6785; }
+  .k { color: #C4A7FF; }
+  .s { color: #7EE0A8; }
+  .p { color: #7CC4FF; }
+  .b { color: #FFB86B; }
+  .x { color: #94A3B8; }
+
+  /* Sections */
+  .section { padding: 80px 0; }
+  .section--surface { background: var(--surface); border-block: 1px solid var(--line); }
+  .sec-title { font-size: clamp(1.8rem, 3.6vw, 2.5rem); margin-bottom: 12px; }
+  .sec-sub { max-width: 52ch; color: var(--muted); margin-bottom: 40px; }
+
+  .projects { display: grid; gap: 24px; }
+  @media (min-width: 860px) { .projects { grid-template-columns: repeat(3, 1fr); } }
+  .project { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+  .thumb { height: 150px; display: grid; place-items: center; font-weight: 700; font-size: 1.3rem; letter-spacing: -0.01em; }
+  .thumb--salon { background: linear-gradient(135deg, #2A1430, #B3274F); color: #FFF9F8; font-family: Georgia, serif; font-weight: 400; }
+  .thumb--gym { background: linear-gradient(135deg, #1B2CC1 60%, #FFE14D 60%); color: #fff; text-transform: uppercase; }
+  .thumb--you { background: transparent; border-bottom: 1px dashed var(--line); color: var(--muted); }
+  .project-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+  .project h3 { font-size: 1.25rem; margin-bottom: 8px; }
+  .project p { color: var(--muted); margin-bottom: 16px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: auto 0 18px; padding: 0; }
+  .tags li { font-family: var(--mono); font-size: 0.8rem; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+  .project a.go { font-weight: 600; }
+
+  .services { list-style: none; margin: 0; padding: 0; }
+  .services li { display: grid; gap: 4px 32px; padding: 22px 0; border-top: 1px solid var(--line); }
+  @media (min-width: 760px) { .services li { grid-template-columns: 1fr 1.4fr auto; align-items: baseline; } }
+  .services h3 { font-size: 1.2rem; }
+  .services p { color: var(--muted); }
+  .services .time { font-family: var(--mono); font-size: 0.9rem; color: var(--ink); }
+
+  .skills { display: grid; gap: 32px; }
+  @media (min-width: 760px) { .skills { grid-template-columns: repeat(3, 1fr); gap: 40px; } }
+  .skills h3 { font-size: 1.1rem; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+  .skills ul { list-style: none; margin: 0; padding: 0; color: var(--muted); }
+  .skills li { padding: 4px 0; }
+
+  /* Contact */
+  .contact-grid { display: grid; gap: 36px; align-items: start; }
+  @media (min-width: 900px) { .contact-grid { grid-template-columns: 0.8fr 1.2fr; gap: 64px; } }
+  form { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 28px; }
+  .field { margin-bottom: 18px; }
+  .lbl { display: block; font-weight: 600; margin-bottom: 6px; }
+  input[type="text"], input[type="email"], textarea {
+    width: 100%;
+    padding: 12px 14px;
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+  }
+  textarea { min-height: 130px; resize: vertical; }
+  .status { margin-top: 16px; font-weight: 500; }
+  .status.error { color: #D14343; }
+
+  footer { padding: 36px 0 48px; color: var(--muted); font-size: 0.92rem; }
+</style>
+</head>
+<body>
+
+<!-- EDIT: replace "Aarav Kumar", the email address and the projects with your own details -->
+
+<header class="wrap top">
+  <a class="brand" href="#">krishna</a>
+  <nav class="nav" aria-label="Main">
+    <a class="nav-link" href="#work">Work</a>
+    <a class="nav-link" href="#services">Services</a>
+    <a class="nav-link" href="#contact">Contact</a>
+    <button type="button" class="theme" id="theme" aria-pressed="false">Dark mode</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>I build fast, tidy websites for small businesses.</h1>
+        <p class="lead">I'm a student developer. Send me your idea and I'll send back a working page you can open on your phone.</p>
+        <div class="cta-row">
+          <a class="btn btn--accent" href="#work">See my work</a>
+          <a class="btn btn--line" href="#contact">Say hello</a>
+        </div>
+        <p class="avail">Available for new projects</p>
+      </div>
+
+      <figure class="editor" aria-label="A short JavaScript object describing Aarav">
+        <div class="editor-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="file">aarav.js</span>
+        </div>
+        <pre><code><span class="ln"><span class="k">const</span> developer <span class="x">=</span> <span class="x">{</span></span><span class="ln">  <span class="p">name</span><span class="x">:</span> <span class="s">"Aarav Kumar"</span><span class="x">,</span></span><span class="ln">  <span class="p">role</span><span class="x">:</span> <span class="s">"Student web developer"</span><span class="x">,</span></span><span class="ln">  <span class="p">stack</span><span class="x">:</span> <span class="x">[</span><span class="s">"HTML"</span><span class="x">,</span> <span class="s">"CSS"</span><span class="x">,</span> <span class="s">"JavaScript"</span><span class="x">],</span></span><span class="ln">  <span class="p">tools</span><span class="x">:</span> <span class="x">[</span><span class="s">"VS Code"</span><span class="x">,</span> <span class="s">"Git"</span><span class="x">],</span></span><span class="ln">  <span class="p">available</span><span class="x">:</span> <span class="b">true</span><span class="x">,</span></span><span class="ln">  <span class="p">contact</span><span class="x">() {</span></span><span class="ln">    <span class="k">return</span> <span class="s">"hello@example.com"</span><span class="x">;</span></span><span class="ln">  <span class="x">},</span></span><span class="ln"><span class="x">};</span></span></code></pre>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ WORK ============ -->
+  <section id="work" class="section section--surface">
+    <div class="wrap">
+      <h2 class="sec-title">Recent work</h2>
+      <p class="sec-sub">Two sample sites I built, open them in a new tab to try the booking and plan features.</p>
+
+      <div class="projects">
+        <!-- These links work when all three files are in the same folder -->
+        <article class="project">
+          <div class="thumb thumb--salon" aria-hidden="true">Mira Hair Studio</div>
+          <div class="project-body">
+            <h3>Salon website</h3>
+            <p>Service menu, stylist profiles and a booking form that sends the details over WhatsApp.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <a class="go" href="salon-website.html" target="_blank" rel="noopener">View the site</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="thumb thumb--gym" aria-hidden="true">Forge Fitness</div>
+          <div class="project-body">
+            <h3>Gym website</h3>
+            <p>Live class timetable that knows today's date, membership plans with a monthly and yearly switch, and a free-trial form.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <a class="go" href="gym-website.html" target="_blank" rel="noopener">View the site</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="thumb thumb--you" aria-hidden="true">Your project</div>
+          <div class="project-body">
+            <h3>Yours could be next</h3>
+            <p>Tell me about your business and what you want visitors to do. I'll reply with a plan and a price.</p>
+            <a class="go" href="#contact">Start a project</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section id="services" class="section">
+    <div class="wrap">
+      <h2 class="sec-title">What I can build for you</h2>
+      <p class="sec-sub">Every page works on phones first, loads quickly and comes with a short note on how to edit it.</p>
+
+      <!-- EDIT: change the services and delivery times to match what you offer -->
+      <ul class="services">
+        <li>
+          <h3>Landing page</h3>
+          <p>One page that explains your offer and gets people to call, message or book.</p>
+          <span class="time">About 2 days</span>
+        </li>
+        <li>
+          <h3>Business website</h3>
+          <p>Up to five pages: home, services, about, gallery and contact.</p>
+          <span class="time">4 to 5 days</span>
+        </li>
+        <li>
+          <h3>Portfolio site</h3>
+          <p>A personal site for students, freelancers and job seekers.</p>
+          <span class="time">About 3 days</span>
+        </li>
+        <li>
+          <h3>Fixes and clean-ups</h3>
+          <p>Make an existing site mobile-friendly, fix a bug or speed up a slow page.</p>
+          <span class="time">Usually same day</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section class="section section--surface">
+    <div class="wrap">
+      <h2 class="sec-title">How I work</h2>
+      <p class="sec-sub">I use modern tools to move quickly, then check every page on a real phone before I send it.</p>
+
+      <div class="skills">
+        <div>
+          <h3>Build</h3>
+          <ul>
+            <li>HTML and CSS</li>
+            <li>JavaScript</li>
+            <li>Responsive layouts</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Tools</h3>
+          <ul>
+            <li>VS Code</li>
+            <li>Git and GitHub</li>
+            <li>Browser DevTools</li>
+            <li>AI coding assistants</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Delivery</h3>
+          <ul>
+            <li>Tested on mobile and desktop</li>
+            <li>Clear notes for editing text and images</li>
+            <li>One round of changes included</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="section">
+    <div class="wrap contact-grid">
+      <div>
+        <h2 class="sec-title">Tell me what you need</h2>
+        <p class="sec-sub">A few lines is enough. I reply within a day.</p>
+      </div>
+
+      <form id="contact-form" novalidate>
+        <div class="field">
+          <label class="lbl" for="name">Your name</label>
+          <input type="text" id="name" autocomplete="name">
+        </div>
+        <div class="field">
+          <label class="lbl" for="email">Email</label>
+          <input type="email" id="email" autocomplete="email">
+        </div>
+        <div class="field">
+          <label class="lbl" for="message">What do you want built?</label>
+          <textarea id="message"></textarea>
+        </div>
+        <button type="submit" class="btn btn--accent">Write the email</button>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>© <span id="year">2026</span> krishna</p>
+</footer>
+
+<script>
+  // EDIT: your own email address. The form below opens the visitor's email app addressed to this.
+  const MY_EMAIL = 'hello@example.com';
+
+  // Light and dark mode
+  const root = document.documentElement;
+  const themeButton = document.getElementById('theme');
+
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    themeButton.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+    themeButton.setAttribute('aria-pressed', String(theme === 'dark'));
+  }
+
+  applyTheme(root.getAttribute('data-theme') || 'light');
+
+  themeButton.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  // Contact form: checks the fields, then opens an email with the message filled in
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('status');
+
+  function showError(message) {
+    status.className = 'status error';
+    status.textContent = message;
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    if (!name) return showError('Please enter your name.');
+    if (!/^\S+@\S+\.\S+$/.test(email)) return showError('Please enter a valid email address.');
+    if (message.length < 10) return showError('Please add a few words about what you need.');
+
+    const subject = encodeURIComponent(`Website project from ${name}`);
+    const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
+    window.location.href = `mailto:${MY_EMAIL}?subject=${subject}&body=${body}`;
+
+    status.className = 'status';
+    status.textContent = 'Your email app should open with the message ready to send.';
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

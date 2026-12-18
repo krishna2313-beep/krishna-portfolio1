@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mira Hair Studio | Cuts, colour and styling</title>
+<meta name="description" content="Haircuts, colour, hair spa and bridal styling. Pick a slot online and we'll confirm by phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Gloock&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --plum: #2A1430;
+    --petal: #F4DDE2;
+    --paper: #FFF9F8;
+    --berry: #B3274F;
+    --brass: #C9A05A;
+    --ink: #2A1430;
+    --display: 'Gloock', Georgia, 'Times New Roman', serif;
+    --body: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+  :focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; margin: 0; }
+  p { margin: 0; }
+
+  /* Buttons */
+  .btn {
+    display: inline-block;
+    padding: 13px 26px;
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn--brass { background: var(--brass); color: var(--plum); }
+  .btn--brass:hover { background: #DDB775; }
+  .btn--berry { background: var(--berry); color: #fff; }
+  .btn--berry:hover { background: #8F1E40; }
+
+  /* Header + hero */
+  .hero { background: var(--plum); color: var(--paper); padding-bottom: 80px; }
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  .brand { font-family: var(--display); font-size: 1.5rem; text-decoration: none; }
+  .nav { display: flex; align-items: center; gap: 28px; }
+  .nav-link { text-decoration: none; font-weight: 500; }
+  .nav-link:hover { color: var(--brass); }
+  @media (max-width: 720px) { .nav-link { display: none; } }
+
+  .hero-grid { display: grid; gap: 48px; padding-top: 40px; align-items: center; }
+  @media (min-width: 900px) {
+    .hero-grid { grid-template-columns: 1.05fr 0.95fr; padding-top: 64px; gap: 72px; }
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    letter-spacing: -0.01em;
+    margin-bottom: 22px;
+  }
+  .lead { max-width: 46ch; color: #E9D7DE; font-size: 1.12rem; margin-bottom: 30px; }
+  .hero-hours { margin-top: 18px; color: #D9C2CB; font-size: 0.95rem; }
+
+  /* Service menu: looks like a printed price list */
+  .menu {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 30px 30px 24px;
+    border-radius: 6px;
+    box-shadow: 10px 10px 0 var(--brass);
+  }
+  .menu h2 { font-size: 1.9rem; }
+  .menu-note { margin-top: 4px; color: #6A5470; font-size: 0.95rem; }
+  .menu ul { list-style: none; margin: 18px 0 0; padding: 0; }
+  .menu-row {
+    appearance: none;
+    background: none;
+    border: 0;
+    width: 100%;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 11px 0;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .menu-row .n { font-weight: 500; transition: color 0.2s; }
+  .menu-row:hover .n { color: var(--berry); }
+  .menu-row .dots { flex: 1; border-bottom: 2px dotted #C9B2BC; transform: translateY(-4px); }
+  .menu-row .p { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  /* Sections */
+  .section { padding: 84px 0; }
+  .sec-title { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 14px; }
+  .sec-sub { max-width: 52ch; color: #5A4560; margin-bottom: 44px; }
+
+  .team { display: grid; gap: 36px; }
+  @media (min-width: 800px) { .team { grid-template-columns: repeat(3, 1fr); gap: 40px; } }
+  .person { border-top: 2px solid var(--ink); padding-top: 22px; }
+  .avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--petal);
+    color: var(--berry);
+    display: grid; place-items: center;
+    font-family: var(--display);
+    font-size: 1.8rem;
+    margin-bottom: 18px;
+  }
+  .person h3 { font-size: 1.5rem; margin-bottom: 4px; }
+  .role { font-weight: 700; color: var(--berry); margin-bottom: 10px; }
+
+  /* Booking */
+  .book { background: var(--petal); }
+  .book-grid { display: grid; gap: 40px; align-items: start; }
+  @media (min-width: 900px) { .book-grid { grid-template-columns: 0.8fr 1.2fr; gap: 72px; } }
+  .book .sec-sub { margin-bottom: 20px; }
+  .hours { font-weight: 700; }
+
+  form { background: var(--paper); padding: 32px; border-radius: 6px; }
+  .field { margin-bottom: 20px; }
+  .row { display: grid; gap: 0 20px; }
+  @media (min-width: 560px) { .row { grid-template-columns: 1fr 1fr; } }
+  .lbl { display: block; font-weight: 700; margin-bottom: 6px; padding: 0; }
+  input[type="text"], input[type="tel"], input[type="date"], select {
+    width: 100%;
+    padding: 12px 14px;
+    font: inherit;
+    color: var(--ink);
+    background: #fff;
+    border: 1.5px solid #B9A3BF;
+    border-radius: 4px;
+  }
+  fieldset { border: 0; padding: 0; margin: 0 0 24px; min-width: 0; }
+  .slots { display: flex; flex-wrap: wrap; gap: 8px; }
+  .slot { position: relative; }
+  .slot input { position: absolute; opacity: 0; pointer-events: none; }
+  .slot label {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+  }
+  .slot input:checked + label { background: var(--ink); color: var(--paper); }
+  .slot input:focus-visible + label { outline: 3px solid var(--brass); outline-offset: 3px; }
+
+  .status { margin-top: 18px; font-weight: 500; }
+  .status.error { color: #9B1C1C; }
+  .status.ok {
+    background: #E8F4EA;
+    padding: 16px;
+    border-left: 4px solid #2E7D4F;
+    border-radius: 2px;
+  }
+  .status.ok .btn { margin-top: 12px; }
+
+  /* Footer */
+  footer { background: var(--plum); color: #E9D7DE; padding: 56px 0 40px; }
+  .foot { display: grid; gap: 32px; }
+  @media (min-width: 800px) { .foot { grid-template-columns: repeat(3, 1fr); } }
+  footer h2 { font-size: 1.2rem; color: var(--paper); margin-bottom: 10px; }
+  .copy { margin-top: 40px; font-size: 0.9rem; opacity: 0.75; }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER + HERO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <!-- EDIT: salon name -->
+      <a class="brand" href="#">Mira Hair Studio</a>
+      <nav class="nav" aria-label="Main">
+        <a class="nav-link" href="#stylists">Stylists</a>
+        <a class="nav-link" href="#visit">Visit</a>
+        <a class="btn btn--brass" href="#book">Book a slot</a>
+      </nav>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <h1>Hair that looks like you on a good day.</h1>
+        <p class="lead">Cuts, colour, hair spa and bridal styling. Book a slot online and we'll confirm by phone.</p>
+        <a class="btn btn--brass" href="#book">Book a slot</a>
+        <p class="hero-hours">Open Tuesday to Sunday, 10 am to 8 pm.</p>
+      </div>
+
+      <!-- EDIT: services and prices. Keep data-service the same as the <option> values in the form below. -->
+      <div class="menu" role="group" aria-labelledby="menu-title">
+        <h2 id="menu-title">Service menu</h2>
+        <p class="menu-note">Tap a service to start booking it.</p>
+        <ul>
+          <li><button type="button" class="menu-row" data-service="Haircut"><span class="n">Haircut</span><span class="dots" aria-hidden="true"></span><span class="p">₹300</span></button></li>
+          <li><button type="button" class="menu-row" data-service="Beard and trim"><span class="n">Beard and trim</span><span class="dots" aria-hidden="true"></span><span class="p">₹150</span></button></li>
+          <li><button type="button" class="menu-row" data-service="Hair spa"><span class="n">Hair spa</span><span class="dots" aria-hidden="true"></span><span class="p">₹800</span></button></li>
+          <li><button type="button" class="menu-row" data-service="Global colour"><span class="n">Global colour</span><span class="dots" aria-hidden="true"></span><span class="p">₹2,500</span></button></li>
+          <li><button type="button" class="menu-row" data-service="Keratin smoothing"><span class="n">Keratin smoothing</span><span class="dots" aria-hidden="true"></span><span class="p">₹3,500</span></button></li>
+          <li><button type="button" class="menu-row" data-service="Bridal styling"><span class="n">Bridal styling</span><span class="dots" aria-hidden="true"></span><span class="p">₹5,000</span></button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ STYLISTS ============ -->
+  <section id="stylists" class="section">
+    <div class="wrap">
+      <h2 class="sec-title">Who you'll sit with</h2>
+      <p class="sec-sub">Three stylists, one rule: we ask what you want before we pick up the scissors.</p>
+
+      <div class="team">
+        <article class="person">
+          <div class="avatar" aria-hidden="true">M</div>
+          <h3>Meera</h3>
+          <p class="role">Owner, colour specialist</p>
+          <p>Twelve years of global colour, highlights and corrections. She'll tell you honestly if a shade won't suit you.</p>
+        </article>
+        <article class="person">
+          <div class="avatar" aria-hidden="true">K</div>
+          <h3>Karthik</h3>
+          <p class="role">Cuts and men's grooming</p>
+          <p>Clean fades, scissor cuts and beard shaping. Bring a photo if you have one.</p>
+        </article>
+        <article class="person">
+          <div class="avatar" aria-hidden="true">S</div>
+          <h3>Sana</h3>
+          <p class="role">Bridal and party styling</p>
+          <p>Bridal trials, updos and party looks. Book your trial at least two weeks before the date.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BOOKING ============ -->
+  <section id="book" class="section book">
+    <div class="wrap book-grid">
+      <div>
+        <h2 class="sec-title">Book a slot</h2>
+        <p class="sec-sub">Fill in the form and we'll call to confirm, usually within an hour.</p>
+        <p class="hours">Tuesday to Sunday, 10 am to 8 pm.<br>Closed on Mondays.</p>
+      </div>
+
+      <form id="booking" novalidate>
+        <div class="row">
+          <div class="field">
+            <label class="lbl" for="name">Your name</label>
+            <input type="text" id="name" autocomplete="name">
+          </div>
+          <div class="field">
+            <label class="lbl" for="phone">Mobile number</label>
+            <input type="tel" id="phone" inputmode="numeric" autocomplete="tel" placeholder="10 digits">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label class="lbl" for="service">Service</label>
+            <select id="service">
+              <option value="">Choose a service</option>
+              <option>Haircut</option>
+              <option>Beard and trim</option>
+              <option>Hair spa</option>
+              <option>Global colour</option>
+              <option>Keratin smoothing</option>
+              <option>Bridal styling</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="lbl" for="date">Date</label>
+            <input type="date" id="date">
+          </div>
+        </div>
+
+        <fieldset>
+          <legend class="lbl">Time</legend>
+          <div class="slots">
+            <span class="slot"><input type="radio" name="slot" id="s1" value="10:00 am"><label for="s1">10:00 am</label></span>
+            <span class="slot"><input type="radio" name="slot" id="s2" value="11:30 am"><label for="s2">11:30 am</label></span>
+            <span class="slot"><input type="radio" name="slot" id="s3" value="1:00 pm"><label for="s3">1:00 pm</label></span>
+            <span class="slot"><input type="radio" name="slot" id="s4" value="3:00 pm"><label for="s4">3:00 pm</label></span>
+            <span class="slot"><input type="radio" name="slot" id="s5" value="4:30 pm"><label for="s5">4:30 pm</label></span>
+            <span class="slot"><input type="radio" name="slot" id="s6" value="6:00 pm"><label for="s6">6:00 pm</label></span>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn--berry">Request this slot</button>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer id="visit">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h2>Hours</h2>
+        <p>Tuesday to Sunday, 10 am to 8 pm.<br>Closed on Mondays.</p>
+      </div>
+      <div>
+        <h2>Find us</h2>
+        <!-- EDIT: real address -->
+        <p>12, Main Road<br>Your City, 500000</p>
+      </div>
+      <div>
+        <h2>Call or WhatsApp</h2>
+        <!-- EDIT: real phone number -->
+        <p>+91 99999 99999</p>
+      </div>
+    </div>
+    <p class="copy">© <span id="year">2026</span> Mira Hair Studio</p>
+  </div>
+</footer>
+
+<script>
+  // EDIT: the salon's WhatsApp number. Country code + number, no "+" and no spaces.
+  const WHATSAPP_NUMBER = '919999999999';
+
+  const form = document.getElementById('booking');
+  const nameInput = document.getElementById('name');
+  const phoneInput = document.getElementById('phone');
+  const serviceSelect = document.getElementById('service');
+  const dateInput = document.getElementById('date');
+  const status = document.getElementById('status');
+
+  // Earliest date you can pick is today (in the visitor's local time)
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  dateInput.min = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  document.getElementById('year').textContent = now.getFullYear();
+
+  // Tapping a row in the service menu pre-selects it in the form
+  document.querySelectorAll('.menu-row').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      serviceSelect.value = btn.dataset.service;
+      document.getElementById('book').scrollIntoView();
+      setTimeout(() => serviceSelect.focus({ preventScroll: true }), 400);
+    });
+  });
+
+  function showError(message) {
+    status.className = 'status error';
+    status.textContent = message;
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const name = nameInput.value.trim();
+    const phone = phoneInput.value.replace(/\s+/g, '');
+    const service = serviceSelect.value;
+    const dateValue = dateInput.value;
+    const slotInput = form.querySelector('input[name="slot"]:checked');
+
+    if (!name) return showError('Please enter your name.');
+    if (!/^[6-9]\d{9}$/.test(phone)) return showError('Please enter a 10-digit mobile number.');
+    if (!service) return showError('Please choose a service.');
+    if (!dateValue) return showError('Please pick a date.');
+    if (!slotInput) return showError('Please pick a time.');
+
+    const date = new Date(dateValue + 'T00:00:00');
+    if (date.getDay() === 1) return showError('We are closed on Mondays. Please pick another day.');
+
+    const niceDate = date.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' });
+    const message = `Hi, I'd like to book ${service} on ${niceDate} at ${slotInput.value}. Name: ${name}. Phone: ${phone}.`;
+    const link = document.createElement('a');
+    link.className = 'btn btn--berry';
+    link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'Send these details on WhatsApp';
+
+    const text = document.createElement('p');
+    text.textContent = `Got it, ${name}. ${service} on ${niceDate} at ${slotInput.value}. Send the details on WhatsApp so we can confirm your slot.`;
+
+    status.className = 'status ok';
+    status.replaceChildren(text, link);
+    form.reset();
+  });
+</script>
+</body>
+</html>

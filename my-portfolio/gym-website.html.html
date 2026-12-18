@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forge Fitness | Strength floor and small-group classes</title>
+<meta name="description" content="A strength floor, small-group classes and coaches who learn your name. Open 5 am to 10 pm every day.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cobalt: #1B2CC1;
+    --ink: #0E1330;
+    --chalk: #F0F2F7;
+    --yellow: #FFE14D;
+    --steel: #C7CBDD;
+    --muted: #4A5170;
+    --display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+    --body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: #fff;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+  :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+  .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+  h1, h2, h3 { font-family: var(--display); text-transform: uppercase; line-height: 0.95; margin: 0; }
+  p { margin: 0; }
+
+  /* Buttons */
+  .btn {
+    display: inline-block;
+    padding: 14px 26px;
+    border: 2px solid transparent;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn--yellow { background: var(--yellow); color: var(--ink); }
+  .btn--yellow:hover { background: #fff; }
+  .btn--line { border-color: #fff; color: #fff; }
+  .btn--line:hover { background: #fff; color: var(--cobalt); }
+  .btn--ink { background: var(--ink); color: #fff; }
+  .btn--ink:hover { background: var(--cobalt); }
+
+  /* Header + hero */
+  .hero { background: var(--cobalt); color: #fff; padding-bottom: 72px; }
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  .brand {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 1.9rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+  }
+  .nav { display: flex; align-items: center; gap: 28px; }
+  .nav-link { text-decoration: none; font-weight: 500; }
+  .nav-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 760px) { .nav-link { display: none; } }
+
+  .hero-grid { display: grid; gap: 44px; padding-top: 36px; align-items: start; }
+  @media (min-width: 960px) { .hero-grid { grid-template-columns: 1.1fr 0.9fr; padding-top: 56px; gap: 56px; } }
+  .hero h1 {
+    font-weight: 900;
+    font-size: clamp(3.6rem, 12vw, 8rem);
+    line-height: 0.88;
+    margin-bottom: 26px;
+  }
+  .hero h1 span { display: block; }
+  .lead { max-width: 44ch; font-size: 1.15rem; color: #E2E5FA; margin-bottom: 30px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* Timetable board */
+  .board { background: var(--chalk); color: var(--ink); border-top: 8px solid var(--yellow); padding: 24px; }
+  .board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .board h2 { font-weight: 800; font-size: 1.8rem; }
+  .board-day { font-weight: 600; color: var(--muted); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .tabs button {
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 7px 12px;
+    background: transparent;
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    cursor: pointer;
+  }
+  .tabs button[aria-pressed="true"] { background: var(--ink); color: var(--chalk); }
+  .tabs button.is-today::after {
+    content: '';
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--cobalt);
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .tabs button[aria-pressed="true"].is-today::after { background: var(--yellow); }
+  .board-key { font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; }
+  .classes { list-style: none; margin: 0; padding: 0; }
+  .classes li {
+    display: grid;
+    grid-template-columns: 96px 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 14px 0;
+    border-top: 1px solid var(--steel);
+  }
+  .classes .t { font-family: var(--display); font-weight: 800; font-size: 1.55rem; line-height: 1; }
+  .classes .n { font-weight: 700; }
+  .classes .c { display: block; color: var(--muted); font-size: 0.92rem; }
+  .classes li.past { opacity: 0.45; }
+  .tag { background: var(--yellow); color: var(--ink); font-weight: 700; font-size: 0.8rem; padding: 3px 8px; }
+
+  /* Sections */
+  .section { padding: 88px 0; }
+  .sec-title { font-weight: 800; font-size: clamp(2.4rem, 5vw, 3.8rem); margin-bottom: 16px; }
+  .sec-sub { max-width: 50ch; color: var(--muted); }
+
+  .split { display: grid; gap: 40px; }
+  @media (min-width: 900px) { .split { grid-template-columns: 0.8fr 1.2fr; gap: 64px; } }
+  .programs { list-style: none; margin: 0; padding: 0; }
+  .programs li { border-top: 3px solid var(--ink); padding: 20px 0 26px; }
+  .programs h3 { font-weight: 800; font-size: 2rem; margin-bottom: 8px; }
+  .programs p { max-width: 52ch; color: var(--muted); }
+
+  /* Plans */
+  .plans { background: var(--chalk); }
+  .bill { display: inline-flex; margin: 28px 0 32px; border: 2px solid var(--ink); }
+  .bill button {
+    font: inherit;
+    font-weight: 600;
+    padding: 10px 18px;
+    background: transparent;
+    color: var(--ink);
+    border: 0;
+    cursor: pointer;
+  }
+  .bill button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .plan-grid { display: grid; gap: 20px; }
+  @media (min-width: 900px) { .plan-grid { grid-template-columns: repeat(3, 1fr); } }
+  .plan { background: #fff; border: 2px solid var(--ink); padding: 28px; display: flex; flex-direction: column; }
+  .plan h3 { font-weight: 800; font-size: 2rem; margin-bottom: 4px; }
+  .plan .for { color: var(--muted); margin-bottom: 18px; }
+  .price { margin-bottom: 18px; }
+  .amount { font-family: var(--display); font-weight: 900; font-size: 3.2rem; line-height: 1; }
+  .per { color: var(--muted); margin-left: 4px; }
+  .plan ul { list-style: none; margin: 0 0 24px; padding: 0; flex: 1; }
+  .plan li { position: relative; padding-left: 26px; margin-bottom: 8px; }
+  .plan li::before {
+    content: '';
+    position: absolute;
+    left: 2px; top: 0.5em;
+    width: 11px; height: 6px;
+    border-left: 3px solid var(--cobalt);
+    border-bottom: 3px solid var(--cobalt);
+    transform: rotate(-45deg);
+  }
+  .plan--pick { background: var(--ink); color: #fff; }
+  .plan--pick .for, .plan--pick .per { color: var(--steel); }
+  .plan--pick li::before { border-color: var(--yellow); }
+  .badge { align-self: flex-start; background: var(--yellow); color: var(--ink); font-weight: 700; font-size: 0.85rem; padding: 3px 10px; margin-bottom: 14px; }
+
+  /* Coaches */
+  .coaches { display: grid; gap: 32px; margin-top: 44px; }
+  @media (min-width: 800px) { .coaches { grid-template-columns: repeat(3, 1fr); gap: 40px; } }
+  .coach { border-top: 3px solid var(--ink); padding-top: 22px; }
+  .initial {
+    width: 72px; height: 72px;
+    background: var(--yellow);
+    display: grid; place-items: center;
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 2.4rem;
+    margin-bottom: 16px;
+  }
+  .coach h3 { font-weight: 800; font-size: 1.7rem; margin-bottom: 4px; }
+  .coach .role { font-weight: 700; color: var(--cobalt); margin-bottom: 8px; }
+
+  /* Join */
+  .join { background: var(--cobalt); color: #fff; }
+  .join .sec-sub { color: #E2E5FA; }
+  .join-grid { display: grid; gap: 40px; align-items: start; }
+  @media (min-width: 900px) { .join-grid { grid-template-columns: 0.9fr 1.1fr; gap: 72px; } }
+  .join form { background: #fff; color: var(--ink); padding: 32px; }
+  .field { margin-bottom: 20px; }
+  .lbl { display: block; font-weight: 700; margin-bottom: 6px; }
+  input[type="text"], input[type="tel"], select {
+    width: 100%;
+    padding: 12px 14px;
+    font: inherit;
+    color: var(--ink);
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 0;
+  }
+  .join :focus-visible { outline-color: var(--cobalt); }
+  .status { margin-top: 18px; font-weight: 500; }
+  .status.error { color: #A31515; }
+  .status.ok { background: #E7F5EA; padding: 16px; border-left: 5px solid #1F7A3F; }
+  .status.ok .btn { margin-top: 12px; }
+
+  /* Footer */
+  footer { background: var(--ink); color: var(--steel); padding: 56px 0 40px; }
+  .foot { display: grid; gap: 32px; }
+  @media (min-width: 800px) { .foot { grid-template-columns: repeat(3, 1fr); } }
+  footer h2 { font-weight: 800; font-size: 1.4rem; color: #fff; margin-bottom: 10px; }
+  .copy { margin-top: 40px; font-size: 0.9rem; opacity: 0.75; }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER + HERO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <!-- EDIT: gym name -->
+      <a class="brand" href="#">Forge Fitness</a>
+      <nav class="nav" aria-label="Main">
+        <a class="nav-link" href="#classes">Classes</a>
+        <a class="nav-link" href="#plans">Plans</a>
+        <a class="nav-link" href="#coaches">Coaches</a>
+        <a class="btn btn--yellow" href="#join">Free day pass</a>
+      </nav>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <h1><span>Show up.</span><span>Lift.</span><span>Repeat.</span></h1>
+        <p class="lead">A strength floor, small-group classes and coaches who learn your name. Open 5 am to 10 pm, every day.</p>
+        <div class="cta-row">
+          <a class="btn btn--yellow" href="#join">Claim a free day pass</a>
+          <a class="btn btn--line" href="#plans">See plans</a>
+        </div>
+      </div>
+
+      <!-- Timetable. The classes come from the "schedule" object in the script at the bottom. -->
+      <section class="board" aria-labelledby="board-title">
+        <div class="board-head">
+          <h2 id="board-title">Class timetable</h2>
+          <span class="board-day" id="board-day"></span>
+        </div>
+        <div class="tabs" id="tabs" role="group" aria-label="Choose a day"></div>
+        <p class="board-key">The dot marks today.</p>
+        <ul class="classes" id="classes-list" aria-live="polite"></ul>
+      </section>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ PROGRAMS ============ -->
+  <section id="classes" class="section">
+    <div class="wrap split">
+      <div>
+        <h2 class="sec-title">Train the way that fits your week</h2>
+        <p class="sec-sub">Every class is capped at 10 people, so a coach can actually see your form.</p>
+      </div>
+      <ul class="programs">
+        <li>
+          <h3>Strength Base</h3>
+          <p>Squat, press, pull and hinge in coached groups. Works for first-timers and experienced lifters.</p>
+        </li>
+        <li>
+          <h3>HIIT 45</h3>
+          <p>Forty-five minutes of intervals. Every station comes with an easier and a harder version.</p>
+        </li>
+        <li>
+          <h3>Mobility Flow and Yoga</h3>
+          <p>Slow sessions for stiff hips, shoulders and backs. A good counterweight to heavy weeks.</p>
+        </li>
+        <li>
+          <h3>Beginner Basics</h3>
+          <p>Your first four weeks: learn the main lifts, build a routine and find your feet on the floor.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ PLANS ============ -->
+  <section id="plans" class="section plans">
+    <div class="wrap">
+      <h2 class="sec-title">Plans</h2>
+      <p class="sec-sub">No joining fee. Pause or cancel any time with seven days' notice.</p>
+
+      <div class="bill" role="group" aria-label="Billing period">
+        <button type="button" data-period="monthly" aria-pressed="true">Monthly</button>
+        <button type="button" data-period="yearly" aria-pressed="false">Yearly, 2 months free</button>
+      </div>
+
+      <!-- EDIT: prices. data-monthly and data-yearly are the numbers shown. -->
+      <div class="plan-grid">
+        <article class="plan">
+          <h3>Floor</h3>
+          <p class="for">Lift on your own schedule.</p>
+          <p class="price"><span class="amount" data-monthly="999" data-yearly="9990">₹999</span><span class="per">/month</span></p>
+          <ul>
+            <li>Full access to the strength floor</li>
+            <li>Open 5 am to 10 pm, every day</li>
+            <li>Lockers and showers</li>
+          </ul>
+          <button type="button" class="btn btn--ink choose" data-plan="Floor">Choose Floor</button>
+        </article>
+
+        <article class="plan plan--pick">
+          <span class="badge">Most picked</span>
+          <h3>Floor + Classes</h3>
+          <p class="for">The floor plus every group class.</p>
+          <p class="price"><span class="amount" data-monthly="1499" data-yearly="14990">₹1,499</span><span class="per">/month</span></p>
+          <ul>
+            <li>Everything in Floor</li>
+            <li>Unlimited group classes</li>
+            <li>Free form check in your first week</li>
+          </ul>
+          <button type="button" class="btn btn--yellow choose" data-plan="Floor + Classes">Choose Floor + Classes</button>
+        </article>
+
+        <article class="plan">
+          <h3>Coached</h3>
+          <p class="for">A coach builds and tracks your plan.</p>
+          <p class="price"><span class="amount" data-monthly="3499" data-yearly="34990">₹3,499</span><span class="per">/month</span></p>
+          <ul>
+            <li>Everything in Floor + Classes</li>
+            <li>Two one-to-one sessions a month</li>
+            <li>Written training plan, updated monthly</li>
+          </ul>
+          <button type="button" class="btn btn--ink choose" data-plan="Coached">Choose Coached</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COACHES ============ -->
+  <section id="coaches" class="section">
+    <div class="wrap">
+      <h2 class="sec-title">Your coaches</h2>
+      <p class="sec-sub">Ask any of them anything. Most questions get a better answer on the floor than online.</p>
+
+      <div class="coaches">
+        <article class="coach">
+          <div class="initial" aria-hidden="true">R</div>
+          <h3>Ravi Teja</h3>
+          <p class="role">Head coach</p>
+          <p>Nine years coaching strength and HIIT. Runs the early-morning crowd.</p>
+        </article>
+        <article class="coach">
+          <div class="initial" aria-hidden="true">A</div>
+          <h3>Anita Rao</h3>
+          <p class="role">Mobility and yoga</p>
+          <p>Helps desk workers and heavy lifters move without pain.</p>
+        </article>
+        <article class="coach">
+          <div class="initial" aria-hidden="true">D</div>
+          <h3>Dev Malhotra</h3>
+          <p class="role">Barbell and boxing</p>
+          <p>Competitive powerlifter who teaches the basics slowly and properly.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ JOIN ============ -->
+  <section id="join" class="section join">
+    <div class="wrap join-grid">
+      <div>
+        <h2 class="sec-title">Try a day on us</h2>
+        <p class="sec-sub">Tell us what you want to work on. We'll hold a free day pass for you and a coach will say hello.</p>
+      </div>
+
+      <form id="join-form" novalidate>
+        <div class="field">
+          <label class="lbl" for="name">Your name</label>
+          <input type="text" id="name" autocomplete="name">
+        </div>
+        <div class="field">
+          <label class="lbl" for="phone">Mobile number</label>
+          <input type="tel" id="phone" inputmode="numeric" autocomplete="tel" placeholder="10 digits">
+        </div>
+        <div class="field">
+          <label class="lbl" for="goal">Main goal</label>
+          <select id="goal">
+            <option value="">Choose one</option>
+            <option>Build strength</option>
+            <option>Lose fat</option>
+            <option>Get fit again</option>
+            <option>Learn the basics</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="lbl" for="plan">Plan you're curious about</label>
+          <select id="plan">
+            <option>Not sure yet</option>
+            <option>Floor</option>
+            <option>Floor + Classes</option>
+            <option>Coached</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn--ink">Claim my day pass</button>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h2>Hours</h2>
+        <p>Every day, 5 am to 10 pm.</p>
+      </div>
+      <div>
+        <h2>Find us</h2>
+        <!-- EDIT: real address -->
+        <p>45, Station Road<br>Your City, 500000</p>
+      </div>
+      <div>
+        <h2>Call or WhatsApp</h2>
+        <!-- EDIT: real phone number -->
+        <p>+91 99999 99999</p>
+      </div>
+    </div>
+    <p class="copy">© <span id="year">2026</span> Forge Fitness</p>
+  </div>
+</footer>
+
+<script>
+  // EDIT: the gym's WhatsApp number. Country code + number, no "+" and no spaces.
+  const WHATSAPP_NUMBER = '919999999999';
+
+  // EDIT: classes for each day. Times are 24-hour (18:00 = 6:00 pm).
+  const schedule = {
+    Mon: [
+      { time: '06:00', name: 'Strength Base', coach: 'Ravi' },
+      { time: '07:30', name: 'Mobility Flow', coach: 'Anita' },
+      { time: '18:00', name: 'HIIT 45', coach: 'Ravi' },
+      { time: '19:30', name: 'Barbell Club', coach: 'Dev' },
+    ],
+    Tue: [
+      { time: '06:00', name: 'HIIT 45', coach: 'Ravi' },
+      { time: '07:30', name: 'Beginner Basics', coach: 'Dev' },
+      { time: '18:00', name: 'Strength Base', coach: 'Dev' },
+      { time: '19:30', name: 'Yoga', coach: 'Anita' },
+    ],
+    Wed: [
+      { time: '06:00', name: 'Strength Base', coach: 'Ravi' },
+      { time: '07:30', name: 'Mobility Flow', coach: 'Anita' },
+      { time: '18:00', name: 'Boxing Fit', coach: 'Dev' },
+      { time: '19:30', name: 'HIIT 45', coach: 'Ravi' },
+    ],
+    Thu: [
+      { time: '06:00', name: 'HIIT 45', coach: 'Ravi' },
+      { time: '07:30', name: 'Beginner Basics', coach: 'Dev' },
+      { time: '18:00', name: 'Strength Base', coach: 'Ravi' },
+      { time: '19:30', name: 'Yoga', coach: 'Anita' },
+    ],
+    Fri: [
+      { time: '06:00', name: 'Strength Base', coach: 'Ravi' },
+      { time: '07:30', name: 'Mobility Flow', coach: 'Anita' },
+      { time: '18:00', name: 'HIIT 45', coach: 'Ravi' },
+      { time: '19:30', name: 'Boxing Fit', coach: 'Dev' },
+    ],
+    Sat: [
+      { time: '07:00', name: 'Bootcamp', coach: 'Ravi' },
+      { time: '08:30', name: 'Beginner Basics', coach: 'Dev' },
+      { time: '10:00', name: 'Yoga', coach: 'Anita' },
+    ],
+    Sun: [
+      { time: '09:00', name: 'Family Fit', coach: 'Anita' },
+      { time: '10:30', name: 'Open floor coaching', coach: 'Dev' },
+    ],
+  };
+
+  const dayShort = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const dayLong = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const todayIndex = (new Date().getDay() + 6) % 7; // JS has Sunday = 0, we want Monday = 0
+  let selected = todayIndex;
+
+  const tabsEl = document.getElementById('tabs');
+  const listEl = document.getElementById('classes-list');
+  const dayEl = document.getElementById('board-day');
+
+  function to12Hour(time) {
+    const [h, m] = time.split(':').map(Number);
+    const suffix = h >= 12 ? 'pm' : 'am';
+    return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${suffix}`;
+  }
+
+  function renderTabs() {
+    tabsEl.replaceChildren();
+    dayShort.forEach((label, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = label;
+      btn.setAttribute('aria-pressed', String(i === selected));
+      if (i === todayIndex) btn.classList.add('is-today');
+      btn.addEventListener('click', () => {
+        selected = i;
+        renderTabs();
+        renderList();
+      });
+      tabsEl.appendChild(btn);
+    });
+  }
+
+  function renderList() {
+    const now = new Date();
+    const nowMinutes = now.getHours() * 60 + now.getMinutes();
+    const isToday = selected === todayIndex;
+    let nextFound = false;
+
+    dayEl.textContent = isToday ? `Today, ${dayLong[selected]}` : dayLong[selected];
+    listEl.replaceChildren();
+
+    schedule[dayShort[selected]].forEach((item) => {
+      const [h, m] = item.time.split(':').map(Number);
+      const li = document.createElement('li');
+
+      const time = document.createElement('span');
+      time.className = 't';
+      time.textContent = to12Hour(item.time);
+
+      const info = document.createElement('div');
+      const name = document.createElement('span');
+      name.className = 'n';
+      name.textContent = item.name;
+      const coach = document.createElement('span');
+      coach.className = 'c';
+      coach.textContent = `with ${item.coach}`;
+      info.append(name, coach);
+
+      li.append(time, info);
+
+      if (isToday) {
+        if (h * 60 + m < nowMinutes) {
+          li.classList.add('past');
+        } else if (!nextFound) {
+          nextFound = true;
+          const tag = document.createElement('span');
+          tag.className = 'tag';
+          tag.textContent = 'Next up';
+          li.appendChild(tag);
+        }
+      }
+      listEl.appendChild(li);
+    });
+  }
+
+  renderTabs();
+  renderList();
+
+  // Monthly / yearly switch
+  const billButtons = document.querySelectorAll('.bill button');
+  billButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const period = btn.dataset.period;
+      billButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      document.querySelectorAll('.amount').forEach((el) => {
+        el.textContent = '₹' + Number(el.dataset[period]).toLocaleString('en-IN');
+      });
+      document.querySelectorAll('.per').forEach((el) => {
+        el.textContent = period === 'yearly' ? '/year' : '/month';
+      });
+    });
+  });
+
+  // "Choose plan" buttons fill in the plan field and jump to the form
+  const planSelect = document.getElementById('plan');
+  document.querySelectorAll('.choose').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      planSelect.value = btn.dataset.plan;
+      document.getElementById('join').scrollIntoView();
+    });
+  });
+
+  // Join form: checks the details, then hands them over on WhatsApp
+  const form = document.getElementById('join-form');
+  const status = document.getElementById('status');
+
+  function showError(message) {
+    status.className = 'status error';
+    status.textContent = message;
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.replace(/\s+/g, '');
+    const goal = document.getElementById('goal').value;
+    const plan = planSelect.value;
+
+    if (!name) return showError('Please enter your name.');
+    if (!/^[6-9]\d{9}$/.test(phone)) return showError('Please enter a 10-digit mobile number.');
+    if (!goal) return showError('Please choose your main goal.');
+
+    const message = `Hi, I'd like a free day pass. Name: ${name}. Phone: ${phone}. Goal: ${goal}. Plan I'm curious about: ${plan}.`;
+    const link = document.createElement('a');
+    link.className = 'btn btn--ink';
+    link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'Send these details on WhatsApp';
+
+    const text = document.createElement('p');
+    text.textContent = `Thanks, ${name}. Send your details on WhatsApp and we'll hold your day pass.`;
+
+    status.className = 'status ok';
+    status.replaceChildren(text, link);
+    form.reset();
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
